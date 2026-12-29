@@ -1,8 +1,8 @@
 import './globals.css'
+import { ThemeProviderRoot } from './theme'
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
-
-const inter = Inter({ subsets: ['latin'] })
+import '@fontsource-variable/geist'
+import '@fontsource/ibm-plex-mono/latin-400.css'
 
 export const metadata: Metadata = {
   title: 'Tejas Phopale — Software Engineer',
@@ -16,8 +16,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <ThemeProviderRoot>{children}</ThemeProviderRoot>
+      </body>
     </html>
   )
 }

@@ -1,421 +1,357 @@
-'use client'
-
-import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  Mail,
-  Phone,
-  MapPin,
-  Linkedin,
-  Github,
+  ArrowUp,
   ArrowUpRight,
-  Building2,
-  GraduationCap,
-  Award,
-  Cloud,
-  Cpu,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  Plus,
+  Terminal,
+  Workflow,
+  Wallet,
+  ShieldCheck,
+  PanelsTopLeft,
 } from 'lucide-react'
+import Knot from './knot'
+import { ThemePicker } from './theme'
+import Navigation from './navigation'
 
-type Star = {
-  top: string
-  left: string
-  size: number
-  delay: string
-  duration: string
-  accent: boolean
-}
+const github = 'https://github.com/tejxs67'
+const linkedin = 'https://linkedin.com/in/tejasph-li'
+const email = 'tejasph1@gmail.com'
 
-function useStars(count: number): Star[] {
-  return useMemo(() => {
-    const stars: Star[] = []
-    for (let i = 0; i < count; i++) {
-      stars.push({
-        top: `${Math.random() * 100}%`,
-        left: `${Math.random() * 100}%`,
-        size: Math.random() * 1.8 + 0.6,
-        delay: `${Math.random() * 6}s`,
-        duration: `${Math.random() * 5 + 3}s`,
-        accent: Math.random() > 0.82,
-      })
-    }
-    return stars
-  }, [count])
-}
-
-function Starfield({ count = 110 }: { count?: number }) {
-  const stars = useStars(count)
-  return (
-    <div
-      aria-hidden
-      className="fixed inset-0 overflow-hidden pointer-events-none -z-10"
-    >
-      <div className="nebula w-[40rem] h-[40rem] bg-sky-500 top-[-12rem] left-[-10rem]" />
-      <div
-        className="nebula w-[34rem] h-[34rem] bg-indigo-500 bottom-[-10rem] right-[-8rem]"
-        style={{ animationDelay: '-6s' }}
-      />
-      {stars.map((s, i) => (
-        <span
-          key={i}
-          className={`star ${s.accent ? 'star--accent' : ''}`}
-          style={{
-            top: s.top,
-            left: s.left,
-            width: `${s.size}px`,
-            height: `${s.size}px`,
-            ['--delay' as string]: s.delay,
-            ['--dur' as string]: s.duration,
-          }}
-        />
-      ))}
-    </div>
-  )
-}
-
-function Section({
-  id,
-  label,
-  children,
-  className = '',
-}: {
-  id: string
-  label: string
-  children: React.ReactNode
-  className?: string
-}) {
-  const ref = useRef<HTMLElement>(null)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true)
-          obs.disconnect()
-        }
-      },
-      { threshold: 0.15 }
-    )
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [])
-
-  return (
-    <section
-      id={id}
-      ref={ref}
-      className={`mx-auto max-w-2xl px-6 py-14 transition-all duration-700 ${
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-      } ${className}`}
-    >
-      <p className="section-label mb-3">{label}</p>
-      {children}
-    </section>
-  )
-}
-
-const links = [
-  { href: '#experience', label: 'Experience' },
-  { href: '#work', label: 'Work' },
-  { href: '#education', label: 'Education' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#certifications', label: 'Certs' },
+const jobs = [
+  {
+    company: '17LIVE',
+    role: 'Software Engineer · Remote, India',
+    dates: 'Jun 2025 — Present',
+    logo: '17',
+    summary:
+      'I build Go microservices and REST APIs for a live streaming platform. I cut CI/CD build time by 46% and helped roll out tested features to all users.',
+    details: [
+      'Reduced repeated API calls, connection churn and retry storms. Tuned MongoDB indexes and Redis key expiry to avoid redundant lookups.',
+      'Built event-driven workflows with Google Cloud Pub/Sub, automated Braze OpenID sync through Slack and scheduled production monitoring jobs.',
+      'Tightened access controls for polls, user histories, clan operations and private resources.',
+      'Traced incidents across services with Kibana and Datadog. Isolated MySQL, MongoDB and Redis in Go tests and used mocks for external dependencies.',
+      'Created three Gemini skills for the backend team.',
+    ],
+  },
+  {
+    company: 'GrapeDawn',
+    role: 'Internship Trainee',
+    dates: 'Jul 2024 — Oct 2024',
+    logo: 'G',
+    summary:
+      'I worked on three projects, including a CRM and a project management system, using React, Next.js and MySQL.',
+    details: [
+      'Connected interfaces to REST APIs, built responsive layouts with Tailwind CSS and tested requests in Postman.',
+      'Implemented role-based views and stored authentication tokens in HTTP-only cookies.',
+    ],
+  },
 ]
-
+const projects = [
+  {
+    name: 'YouTube Content Pipeline',
+    icon: Workflow,
+    repo: 'yt-pipeline',
+    text: 'Turns long videos into captioned vertical clips. It caches transcripts, ranks highlights with optional AI assistance and uploads through YouTube OAuth. The clips reached 900K+ views in 28 days.',
+    stack: 'Python · FFmpeg · Whisper · OpenCV · OpenAI · ElevenLabs',
+  },
+  {
+    name: 'AI Expense Tracker',
+    icon: Wallet,
+    repo: 'AI-expense-tracker',
+    text: 'A personal finance app for tracking spending by category and managing budgets. Supabase handles authentication and stores expenses in PostgreSQL.',
+    stack: 'React · JavaScript · Supabase · PostgreSQL',
+  },
+  {
+    name: 'Project Management System',
+    icon: PanelsTopLeft,
+    repo: 'Project-Management-System',
+    text: 'A workspace with separate views for administrators and project guides. Each role sees the tools relevant to its work.',
+    stack: 'Next.js · TypeScript · MySQL',
+  },
+  {
+    name: 'Security and Reliability Analysis of AI Agent Loops in Autonomous AI Systems',
+    icon: ShieldCheck,
+    paper: 'https://ijpub.org/ijvra/papers/IJVRA2612022.pdf',
+    text: 'We built runtime checks for autonomous AI agents. Across 2,240 trials, the checks reduced unauthorized actions from 184 to zero and added 0.9 seconds of latency.',
+    stack: 'First author · Published in IJVRA · December 2026',
+  },
+]
+const archive = [
+  ['WebSocket attendance system', 'Web-Socket_College-attendance-system'],
+  [
+    'Face recognition attendance system',
+    'Face-Recognition-Attendance-System-master',
+  ],
+  ['File packer and unpacker', 'File-Packer-UnPacker'],
+  ['Wallpaper app', 'wallpaper-application-react-native-'],
+  ['Ping API demo', 'ping-api-demo'],
+  ['Programming exercises', 'Programs'],
+  ['Bootcamp project', 'Hands-on-bootcamp-project'],
+  ['Workshop library', 'workshop-library'],
+  ['This portfolio', 'My-Portfolio'],
+  ['Previous portfolio', 'My-Portfolio-old'],
+  ['GitHub profile', 'tejxs67'],
+]
+const skills = [
+  [
+    'Languages',
+    'Go (Golang), Java, Python, SQL, JavaScript, TypeScript, C, C++',
+  ],
+  [
+    'Backend',
+    'Microservices, REST APIs, Gin, Spring Boot, gRPC, WebSockets, Node.js, Express, JWT',
+  ],
+  [
+    'Data',
+    'MongoDB, PostgreSQL, MySQL, Redis, BigQuery, SQLite, Supabase, Elasticsearch',
+  ],
+  [
+    'Cloud & delivery',
+    'Google Cloud, Pub/Sub, AWS, Azure, Docker, Linux, Nginx, CI/CD, GitHub Actions, GitHub Pages, Vercel',
+  ],
+  [
+    'Observability',
+    'Datadog, Kibana, KQL, Grafana, Prometheus, distributed tracing',
+  ],
+  [
+    'Testing & tools',
+    'Unit and integration testing, mocking, Postman, Burp Suite, Git, GitHub, Jira, Braze',
+  ],
+  [
+    'Frontend',
+    'HTML, CSS, React, Next.js, React Native, Tailwind CSS, daisyUI, React Router, React Hook Form, Context API, styled-components, Vite, npm',
+  ],
+  [
+    'Machine learning & analysis',
+    'PyTorch, pandas, NumPy, MLflow, Matplotlib, Plotly',
+  ],
+  ['Design & planning', 'Photoshop, Lightroom, Canva, Notion'],
+]
+const education = [
+  ['Master’s in Computer Science', 'DY Patil University · 8.55', '2025 — 2027'],
+  [
+    'B.Sc. in Computer Science',
+    'Savitribai Phule Pune University · Pune · 7.82',
+    '2022 — 2025',
+  ],
+  ['Higher Secondary', 'Saraswati Vishwa Vidyalaya', '2019 — 2021'],
+  ['Primary Education', 'Amrita Vidyalayam', '2006 — 2019'],
+]
+const courses = [
+  ['Go: The Complete Developer’s Guide', 'Udemy', '2025'],
+  ['Databases with Python: MySQL, SQLite & MongoDB', 'Udemy', '2025'],
+  ['Deloitte Australia Cyber Job Simulation', 'Forage', '2025'],
+  ['AWS for Beginners', 'Great Learning', '2024'],
+  ['Python Programming for Everyone', 'Udemy', '2024'],
+  ['Postman API Fundamentals Student Expert', 'Postman', '2024'],
+  ['JPMorganChase Job Simulation', 'Forage', '2024'],
+  ['Tata Group Job Simulation', 'Forage', '2024'],
+  ['100xDevs', 'Student', '2023'],
+  ['Logic Building & Algorithms', 'Marvellous', '2023'],
+  ['RDBMS', 'CodeCravers', '2022'],
+]
+function Heading({ index, children }: { index: string; children: string }) {
+  return (
+    <h2>
+      <span>{index} /</span>
+      {children}
+    </h2>
+  )
+}
+function RecordList({ items }: { items: string[][] }) {
+  return items.map(([name, issuer, date]) => (
+    <div className="record" key={name}>
+      <div>
+        <h3>{name}</h3>
+        <p>{issuer}</p>
+      </div>
+      <small>{date}</small>
+    </div>
+  ))
+}
 export default function Home() {
   return (
-    <main className="relative min-h-screen">
-      <Starfield />
-
-      <header className="fixed top-0 inset-x-0 z-40">
-        <div className="mx-auto max-w-2xl px-6 h-14 flex items-center justify-between">
-          <a href="#top" className="text-sm font-semibold tracking-tight">
-            TP
+    <div id="top">
+      <header>
+        <div className="wrap bar">
+          <a href="#top" aria-label="Tejas Phopale home">
+            <svg
+              width="49"
+              height="36"
+              viewBox="0 0 49 36"
+              fill="currentColor"
+              className="monogram"
+            >
+              <path d="M4 4H27L25 10H17L10 32H3L10 10H2ZM29 4H40C52 4 48 23 36 23H30L27 32H20L25 17H36C40 17 42 10 38 10H27Z" />
+            </svg>
           </a>
-          <nav className="hidden sm:flex items-center gap-6 text-[0.82rem] text-neutral-400">
-            {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="transition-colors hover:text-white"
-              >
-                {l.label}
-              </a>
-            ))}
-          </nav>
+          <Navigation />
+          <div className="controls">
+            <ThemePicker />
+            <a className="resume" href="/Tejas-Phopale-Resume.pdf" download>
+              Resume <Download size={15} />
+            </a>
+          </div>
         </div>
       </header>
-
-      <div id="top" className="mx-auto max-w-2xl px-6 pt-40 pb-6">
-        <p className="section-label mb-4">software engineer</p>
-        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight">
-          tejas phopale<span className="text-red-400">.</span>
-        </h1>
-        <p className="mt-5 text-base sm:text-lg text-neutral-400 leading-relaxed max-w-xl">
-          building backend systems & distributed services at{' '}
-          <span className="text-sky-400">17LIVE</span>, Asia&apos;s leading live
-          entertainment platform.
-        </p>
-
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href="mailto:tejasph1@gmail.com"
-            className="glass-btn"
-            aria-label="Email"
-          >
-            <Mail size={16} />
-            Contact
-          </a>
-          <a
-            href="https://linkedin.com/in/tejasph-li"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glass-btn"
-            aria-label="LinkedIn"
-          >
-            <Linkedin size={16} />
-            LinkedIn
-          </a>
-          <a
-            href="tel:+919112966306"
-            className="glass-btn"
-            aria-label="Phone"
-          >
-            <Phone size={16} />
-            Call
-          </a>
-        </div>
-
-        <div className="mt-10 flex items-center gap-5 text-sm text-neutral-500">
-          <span className="flex items-center gap-1.5">
-            <MapPin size={14} /> Pune, India
-          </span>
-          <span className="h-1 w-1 rounded-full bg-neutral-700" />
-          <span className="flex items-center gap-1.5">
-            <Building2 size={14} /> 17LIVE Inc.
-          </span>
-          <span className="h-1 w-1 rounded-full bg-neutral-700" />
-          <span className="flex items-center gap-1.5">
-            <Github size={14} /> Remote · Taiwan HQ
-          </span>
-        </div>
-      </div>
-
-      <Section id="experience" label="Experience">
-        <div className="space-y-6">
-          <article className="border border-neutral-800/80 rounded-xl p-5 bg-white/[0.02]">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h3 className="font-medium">Software Engineer</h3>
-                <p className="text-sm text-neutral-400">17LIVE Inc.</p>
-              </div>
-              <span className="text-xs text-neutral-500 whitespace-nowrap pt-1">
-                Jun 2025 — Present
-              </span>
+      <main className="wrap">
+        <div className="hero">
+          <div className="intro">
+            <div className="eyebrow">
+              <Terminal size={21} />
+              Software Engineer
             </div>
-            <p className="mt-3 text-sm text-neutral-400 leading-relaxed">
-              High-scale Go microservices, REST APIs,Feature Implementation, Braze OpenID sync,
-              SlackBot automation, GCP Pub/Sub workflows, MongoDB & Redis
-              optimization, CI/CD, Kibana tracing, GCP scripts.
+            <h1>
+              Tejas Phopale<span>.</span>
+            </h1>
+            <p>
+              I build backend systems in <strong>Go</strong> at{' '}
+              <strong>17LIVE</strong>, where I work on making live streaming
+              services faster and more reliable.
             </p>
-          </article>
-
-          <article className="border border-neutral-800/80 rounded-xl p-5 bg-white/[0.02]">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h3 className="font-medium">Internship Trainee</h3>
-                <p className="text-sm text-neutral-400">GrapeDawn</p>
-              </div>
-              <span className="text-xs text-neutral-500 whitespace-nowrap pt-1">
-                Jul 2024 — Oct 2024
-              </span>
+            <div className="location">
+              <MapPin size={16} />
+              Pimpri-Chinchwad, India
             </div>
-            <p className="mt-3 text-sm text-neutral-400 leading-relaxed">
-              Built responsive client websites, a custom CRM in React &
-              Tailwind, and security features in a Next.js project management
-              system.
-            </p>
-          </article>
-        </div>
-      </Section>
-
-      <Section id="work" label="Work So Far">
-        <ul className="space-y-0">
-          {[
-            'Braze OpenID synchronization — backend workflow syncing user OpenIDs with Braze via async processing.',
-            'Internal SlackBot automation — operational Slack commands for production support workflows.',
-            'GCP Pub/Sub event workflows — asynchronous event-driven pipelines across microservices.',
-            'MongoDB & Redis optimization — index tuning, access-pattern analysis, and Redis TTL strategy.',
-            'Spring Boot peer feedback platform — backend application built with Spring Boot.',
-            'AI YouTube Shorts pipeline — AI content pipeline that generated 900K+ views in 28 days.',
-            'Built 3 gemini skills that was used across backend engineers',
-          ].map((w) => (
-            <li
-              key={w}
-              className="group flex items-start gap-3 border-b border-neutral-800/60 py-3 transition-colors hover:border-sky-500/40"
-            >
-              <ArrowUpRight
-                size={15}
-                className="mt-1 text-neutral-600 group-hover:text-sky-400 transition-colors shrink-0"
-              />
-              <span className="text-sm text-neutral-300 leading-relaxed">
-                {w}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section id="education" label="Education">
-        <div className="space-y-4">
-          {[
-            {
-              icon: GraduationCap,
-              t: "Master's Degree — DY Patil University" ,
-              d: 'Comupter Science · 2025 — 2027 · Score 8.55'
-            },
-            {
-              icon: GraduationCap,
-              t: "Bachelor's Degree — DY Patil University",
-              d: 'Comupter Science · 2022 — 2025 · Score 7.82',
-            },
-            {
-              icon: Building2,
-              t: 'Higher Secondary — Saraswati Vishwa Vidyalaya',
-              d: '2019 — 2021',
-            },
-            {
-              icon: Building2,
-              t: 'Primary Education — Amrita Vidyalayam',
-              d: '2006 — 2019',
-            },
-          ].map((e) => (
-            <div
-              key={e.t}
-              className="flex items-start gap-3 border border-neutral-800/80 rounded-xl p-4 bg-white/[0.02]"
-            >
-              <e.icon size={18} className="mt-0.5 text-sky-400 shrink-0" />
-              <div>
-                <h3 className="text-sm font-medium">{e.t}</h3>
-                <p className="text-sm text-neutral-500">{e.d}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section id="skills" label="Skills">
-        <div className="space-y-4">
-          <div>
-            <p className="flex items-center gap-2 text-xs text-neutral-500 mb-2">
-              <Cpu size={13} /> Languages & Backend
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {['C','C++','Java','Go','Python','REST APIs','Microservices','Spring Boot'].map(
-                (s) => (
-                  <span key={s} className="tag">
-                    {s}
-                  </span>
-                )
-              )}
+            <div className="actions">
+              <a className="cta" href={'mailto:' + email}>
+                <Mail size={18} />
+                Get in touch
+              </a>
+              <a href={github} aria-label="GitHub">
+                <Github />
+              </a>
+              <a href={linkedin} aria-label="LinkedIn">
+                <Linkedin />
+              </a>
             </div>
           </div>
-          <div>
-            <p className="flex items-center gap-2 text-xs text-neutral-500 mb-2">
-              <Cloud size={13} /> Cloud & Infra
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {[
-                'GCP',
-                'AWS',
-                'Docker',
-                'CI/CD',
-                'Pub/Sub',
-                'Kibana/KQL',
-                'Elastic Search',
-                'Datadog',
-                'Jira',
-                'Github',
-                'BurpSuite',
-              ].map((s) => (
-                <span key={s} className="tag">
-                  {s}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div>
-            <p className="flex items-center gap-2 text-xs text-neutral-500 mb-2">
-              <Building2 size={13} /> Data & Storage
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {['MongoDB', 'Redis', 'MySQL', 'SQLite', 'PostgreSQL', 'BigQuery', 'SupaBase', 'Braze'].map((s) => (
-                <span key={s} className="tag">
-                  {s}
-                </span>
-              ))}
-            </div>
-          </div>
+          <Knot />
         </div>
-      </Section>
-
-      <Section id="certifications" label="Certifications">
-        <div className="grid sm:grid-cols-2 gap-2.5">
-          {[
-            ['Databases with Python', 'Udemy · Mar 2025'],
-            ['Deloitte Cyber Job Simulation', 'Forage · Mar 2025'],
-            ['AWS for Beginners', 'Great Learning · Nov 2024'],
-            ['Python Programming for Everyone', 'Udemy · Nov 2024'],
-            ['JPMorganChase Intern (Job Simulation)', 'Forage · Jul 2024'],
-            ['Tata Group Intern (Job Simulation)', 'Forage · Jul 2024'],
-            ['Postman API Fundamentals Expert', 'Postman · Sep 2024'],
-            ['100xDevs Student', 'Dec 2023'],
-            ['Logic Building & Algorithms', 'Marvellous · Sep 2023'],
-            ['RDBMS', 'CodeCravers · May 2022'],
-          ].map(([t, p]) => (
-            <div
-              key={t}
-              className="flex items-start gap-2.5 border border-neutral-800/80 rounded-lg p-3 bg-white/[0.02]"
-            >
-              <Award size={15} className="mt-0.5 text-sky-400 shrink-0" />
-              <div>
-                <p className="text-[0.85rem] font-medium leading-snug">{t}</p>
-                <p className="text-xs text-neutral-500">{p}</p>
+        <section id="experience">
+          <Heading index="01">Experience</Heading>
+          {jobs.map((job) => (
+            <details key={job.company} className="job">
+              <summary>
+                <b className="logo" aria-hidden>
+                  {job.logo}
+                </b>
+                <div>
+                  <h3>{job.company}</h3>
+                  <p>{job.role}</p>
+                </div>
+                <small>{job.dates}</small>
+                <Plus />
+              </summary>
+              <div className="detail">
+                <p>{job.summary}</p>
+                <ul>
+                  {job.details.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
               </div>
+            </details>
+          ))}
+        </section>
+        <section id="projects">
+          <Heading index="02">Projects & research</Heading>
+          <div className="grid">
+            {projects.map(({ name, icon: Icon, text, repo, paper, stack }) => (
+              <article key={name}>
+                <Icon />
+                <h3>
+                  {paper ? (
+                    <a href={paper} target="_blank" rel="noopener noreferrer">
+                      {name}
+                      <ArrowUpRight />
+                    </a>
+                  ) : repo ? (
+                    <a href={github + '/' + repo}>
+                      {name}
+                      <ArrowUpRight />
+                    </a>
+                  ) : (
+                    name
+                  )}
+                </h3>
+                <p>{text}</p>
+                <small>
+                  {stack}
+                  {paper && (
+                    <span style={{ color: 'var(--accent)' }}> · Read PDF</span>
+                  )}
+                </small>
+              </article>
+            ))}
+          </div>
+          <details className="archive">
+            <summary>
+              More projects & repositories <Plus />
+            </summary>
+            <p>Spring Boot peer feedback platform</p>
+            <p>2D game physics experiments with LiquidFun and Box2D</p>
+            {archive.map(([name, path]) => (
+              <a key={path} href={github + '/' + path}>
+                {name}
+                <ArrowUpRight size={17} />
+              </a>
+            ))}
+          </details>
+        </section>
+        <section id="skills">
+          <Heading index="03">Skills</Heading>
+          {skills.map(([name, list]) => (
+            <div key={name} className="skill">
+              <h3>{name}</h3>
+              <p>{list}</p>
             </div>
           ))}
-        </div>
-      </Section>
-
-      <footer className="mx-auto max-w-2xl px-6 py-12 border-t border-neutral-800/60 mt-4">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-          <p className="text-sm text-neutral-500">
-            Tejas Phopale · Pune, India
+        </section>
+        <section id="education">
+          <Heading index="04">Education</Heading>
+          <RecordList items={education} />
+        </section>
+        <section id="certifications">
+          <Heading index="05">Certifications & training</Heading>
+          <RecordList items={courses.slice(0, 6)} />
+          <details className="archive">
+            <summary>
+              Earlier training & simulations <Plus />
+            </summary>
+            <RecordList items={courses.slice(6)} />
+          </details>
+        </section>
+        <section id="contact">
+          <Heading index="06">Get in touch</Heading>
+          <a className="email" href={'mailto:' + email}>
+            {email}
+            <ArrowUpRight />
+          </a>
+          <p className="collab">
+            I’m interested in collaborating on Python libraries and web apps.
+            I’m also exploring React Native and always happy to talk about
+            algorithms, Java or AI.
           </p>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="mailto:tejasph1@gmail.com"
-              className="glass-btn"
-              aria-label="Email"
-            >
-              <Mail size={15} /> Email
-            </a>
-            <a
-              href="https://linkedin.com/in/tejasph-li"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-btn"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={15} /> LinkedIn
-            </a>
-            <a href="tel:+919112966306" className="glass-btn" aria-label="Phone">
-              <Phone size={15} /> Call
-            </a>
+          <div className="links">
+            <a href="tel:+919112966306">+91 9112966306</a>
+            <a href={github}>GitHub ↗</a>
+            <a href={linkedin}>LinkedIn ↗</a>
+            <a href="https://x.com/tejas_phopale">X ↗</a>
+            <a href="https://instagram.com/tej.ss">Instagram ↗</a>
           </div>
-        </div>
+        </section>
+      </main>
+      <footer className="wrap">
+        © Tejas Phopale
+        <a href="#top">
+          Back to top <ArrowUp size={16} />
+        </a>
       </footer>
-    </main>
+    </div>
   )
 }

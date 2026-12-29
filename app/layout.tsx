@@ -1,4 +1,5 @@
 import './globals.css'
+import VisitReporter from './visit-reporter'
 import { ThemeProviderRoot } from './theme'
 import type { Metadata } from 'next'
 import '@fontsource-variable/geist'
@@ -19,6 +20,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body>
         <ThemeProviderRoot>{children}</ThemeProviderRoot>
+        {process.env.VISITOR_ALERTS_ENABLED === 'true' && <VisitReporter />}
       </body>
     </html>
   )
